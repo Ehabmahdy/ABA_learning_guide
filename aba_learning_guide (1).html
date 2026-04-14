@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied Behavior Analysis — Interactive Learning Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1D9E75; --teal-light: #E1F5EE; --teal-dark: #085041; --teal-mid: #0F6E56;
+    --blue: #378ADD; --blue-light: #E6F1FB; --blue-dark: #042C53; --blue-mid: #185FA5;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-dark: #412402; --amber-mid: #854F0B;
+    --purple: #7F77DD; --purple-light: #EEEDFE; --purple-dark: #26215C; --purple-mid: #534AB7;
+    --coral: #D85A30; --coral-light: #FAECE7; --coral-dark: #4A1B0C; --coral-mid: #993C1D;
+    --pink: #D4537E; --pink-light: #FBEAF0; --pink-dark: #4B1528; --pink-mid: #993556;
+    --green: #639922; --green-light: #EAF3DE; --green-dark: #173404; --green-mid: #3B6D11;
+    --red: #E24B4A; --red-light: #FCEBEB; --red-dark: #501313; --red-mid: #A32D2D;
+    --gray: #888780; --gray-light: #F1EFE8; --gray-dark: #2C2C2A;
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.09);
+    --border-strong: rgba(0,0,0,0.16);
+    --text: #1a1a18;
+    --text-muted: #6b6a65;
+    --text-faint: #9b9a94;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .header-top h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .header-top .badge {
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.18s;
+    white-space: nowrap;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg); }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent, #1a1a18); }
+
+  /* ── Content ── */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 12px; }
+
+  .panel-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+  }
+  .panel-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* ── Metric row ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .metric-label { font-size: 11px; color: var(--text-faint); margin-bottom: 5px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .metric-val { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  /* ── ABC Model ── */
+  .abc-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 0;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .abc-box {
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    border: 1px solid var(--border);
+  }
+  .abc-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    color: var(--text-faint);
+    font-size: 20px;
+  }
+  .abc-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .abc-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .abc-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .abc-ex { font-size: 12px; font-style: italic; }
+
+  /* ── Reinforcement / Punishment ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } .abc-grid { grid-template-columns: 1fr; } .abc-arrow { display: none; } }
+
+  .rein-card, .pun-card {
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .rein-card.pos { background: var(--teal-light); border-color: var(--teal); }
+  .rein-card.neg { background: var(--amber-light); border-color: var(--amber); }
+  .pun-card.pos { background: var(--red-light); border-color: var(--red); }
+  .pun-card.neg { background: var(--pink-light); border-color: var(--pink); }
+
+  .rp-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .rp-rule { font-size: 12px; margin-bottom: 10px; }
+  .rp-pill {
+    display: inline-block; font-size: 12px; padding: 6px 12px;
+    border-radius: var(--radius-sm); font-weight: 500; margin-bottom: 10px;
+  }
+  .rp-ex { font-size: 12px; font-style: italic; }
+  .outcome-badge {
+    display: inline-block;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 99px; margin-top: 8px;
+  }
+
+  /* ── Schedules ── */
+  .chart-wrap { position: relative; height: 240px; margin-bottom: 20px; }
+  canvas#schedChart { width: 100% !important; }
+
+  .sched-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+  .sched-card {
+    border-radius: var(--radius-sm); padding: 14px 16px;
+    border: 1.5px solid transparent; cursor: pointer; transition: all 0.18s;
+  }
+  .sched-card:hover { border-color: var(--border-strong); }
+  .sched-card.active-sched { border-width: 2px; }
+  .sched-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .sched-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .sched-ex { font-size: 12px; margin-top: 4px; font-style: italic; }
+
+  /* ── Shaping ── */
+  .shaping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .steps-col { display: flex; flex-direction: column; gap: 8px; }
+  .step-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500; transition: transform 0.2s;
+  }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; width: 22px; text-align: center; }
+  .extinction-box { padding: 20px; }
+  .ext-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ext-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+  .ext-burst {
+    background: var(--red-light); border: 1px solid var(--red);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 12px; color: var(--red-dark);
+  }
+  .ext-burst strong { color: var(--red-mid); }
+
+  /* ── Verbal Behavior ── */
+  .vb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+  .vb-card {
+    border-radius: var(--radius-sm); padding: 16px;
+    border: 1.5px solid var(--border); cursor: pointer;
+    transition: all 0.18s; background: var(--surface);
+  }
+  .vb-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .vb-card.sel { border-width: 2px; box-shadow: var(--shadow-lg); }
+  .vb-operant { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; font-weight: 500; }
+  .vb-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .vb-control { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .vb-eg { font-size: 12px; font-style: italic; }
+
+  /* ── FBA ── */
+  .fba-functions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .fn-pill {
+    font-size: 12px; font-weight: 500; padding: 5px 14px;
+    border-radius: 99px; cursor: default;
+  }
+  .fba-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .fba-step {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    overflow: hidden; cursor: pointer; background: var(--surface);
+    transition: border-color 0.18s;
+  }
+  .fba-step:hover { border-color: var(--border-strong); }
+  .fba-step.open { border-color: var(--teal); }
+  .fba-step-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+  }
+  .fba-step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .fba-step-title { font-size: 13px; font-weight: 600; flex: 1; }
+  .fba-chevron { font-size: 12px; color: var(--text-faint); transition: transform 0.2s; }
+  .fba-step.open .fba-chevron { transform: rotate(180deg); }
+  .fba-step-body {
+    display: none; padding: 0 16px 14px 54px;
+    font-size: 12px; color: var(--text-muted); line-height: 1.7;
+  }
+  .fba-step.open .fba-step-body { display: block; }
+
+  .fn-matcher { margin-bottom: 20px; }
+  .fn-matcher label { font-size: 12px; font-weight: 500; color: var(--text-muted); display: block; margin-bottom: 8px; }
+  .fn-matcher select {
+    width: 100%; padding: 10px 14px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--text); cursor: pointer;
+    transition: border-color 0.18s; margin-bottom: 10px;
+  }
+  .fn-matcher select:focus { outline: none; border-color: var(--teal); }
+  .fn-result {
+    display: none; padding: 14px 16px; border-radius: var(--radius-sm);
+    background: var(--teal-light); border: 1px solid var(--teal);
+    font-size: 12px; line-height: 1.7; color: var(--teal-dark);
+  }
+  .fn-result.show { display: block; }
+
+  /* ── Token Economy ── */
+  .token-board-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .token-board-label span { font-size: 13px; font-weight: 500; }
+  .token-count-badge { font-size: 12px; padding: 3px 12px; border-radius: 99px; background: var(--amber-light); color: var(--amber-dark); font-weight: 500; }
+  .token-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-bottom: 20px; }
+  .token-cell {
+    aspect-ratio: 1; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; border: 2px solid var(--border);
+    background: var(--gray-light); transition: all 0.25s;
+  }
+  .token-cell.earned { background: var(--amber-light); border-color: var(--amber); }
+
+  .earn-section { margin-bottom: 20px; }
+  .earn-label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 10px; }
+  .earn-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .earn-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    padding: 8px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--teal); background: var(--teal-light);
+    color: var(--teal-dark); cursor: pointer; transition: all 0.18s;
+  }
+  .earn-btn:hover { background: var(--teal); color: white; }
+
+  .store-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .store-item {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px 10px; text-align: center; cursor: pointer;
+    transition: all 0.18s; background: var(--surface);
+  }
+  .store-item:hover { border-color: var(--amber); box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .store-icon { font-size: 24px; margin-bottom: 6px; }
+  .store-name { font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+  .store-cost { font-size: 11px; color: var(--text-faint); }
+
+  .token-msg {
+    min-height: 32px; font-size: 13px; padding: 8px 14px;
+    border-radius: var(--radius-sm); background: var(--gray-light);
+    color: var(--text-muted); transition: all 0.3s;
+  }
+  .token-msg.success { background: var(--teal-light); color: var(--teal-dark); }
+  .token-msg.error { background: var(--red-light); color: var(--red-dark); }
+
+  /* ── Select / controls ── */
+  .ctrl-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .ctrl-row label { font-size: 12px; color: var(--text-muted); white-space: nowrap; font-weight: 500; }
+  .ctrl-row select {
+    flex: 1; font-family: 'DM Sans', sans-serif; font-size: 13px;
+    padding: 8px 12px; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--surface);
+    color: var(--text); cursor: pointer;
+  }
+  .ctrl-row select:focus { outline: none; border-color: var(--teal); }
+
+  /* ── Ask buttons ── */
+  .ask-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .ask-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    padding: 7px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text-muted); cursor: pointer; transition: all 0.18s;
+  }
+  .ask-btn:hover { border-color: var(--text-muted); color: var(--text); background: var(--bg); }
+
+  /* ── Footer note ── */
+  .source-note {
+    font-size: 11px; color: var(--text-faint); margin-top: 32px;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+
+  /* ── Animations ── */
+  @keyframes pulseGreen { 0%,100%{opacity:1} 50%{opacity:.5} }
+  @keyframes pulseRed   { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .pulse-green { animation: pulseGreen 1.4s ease-in-out infinite; }
+  .pulse-red   { animation: pulseRed   1.2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <h1>Applied Behavior Analysis</h1>
+    <span class="badge">Cooper, Heron & Heward · 3rd Ed.</span>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" style="--accent:var(--teal)" onclick="switchTab(0,this)">ABC Model</button>
+    <button class="tab-btn" style="--accent:var(--teal)" onclick="switchTab(1,this)">Reinforcement</button>
+    <button class="tab-btn" style="--accent:var(--red)" onclick="switchTab(2,this)">Punishment</button>
+    <button class="tab-btn" style="--accent:var(--blue)" onclick="switchTab(3,this)">Schedules</button>
+    <button class="tab-btn" style="--accent:var(--green)" onclick="switchTab(4,this)">Shaping & Extinction</button>
+    <button class="tab-btn" style="--accent:var(--purple)" onclick="switchTab(5,this)">Verbal Behavior</button>
+    <button class="tab-btn" style="--accent:var(--teal)" onclick="switchTab(6,this)">FBA</button>
+    <button class="tab-btn" style="--accent:var(--amber)" onclick="switchTab(7,this)">Token Economy</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══ TAB 0: ABC MODEL ══ -->
+<div class="panel active" id="p0">
+  <div class="panel-title">The Three-Term Contingency (A-B-C)</div>
+  <div class="panel-sub">The foundational unit of operant behavior analysis. Every operant behavior occurs within this three-part framework linking antecedents, behavior, and consequences.</div>
+
+  <div class="abc-grid">
+    <div class="abc-box" style="background:var(--teal-light);border-color:var(--teal)">
+      <div class="abc-tag" style="background:var(--teal);color:white">A</div>
+      <div class="abc-title" style="color:var(--teal-dark)">Antecedent</div>
+      <div class="abc-desc" style="color:var(--teal-mid)">What comes BEFORE the behavior — sets the occasion for responding</div>
+      <div class="abc-ex" style="color:var(--teal)" id="abc-a">Teacher asks a question</div>
+    </div>
+    <div class="abc-arrow">→</div>
+    <div class="abc-box" style="background:var(--blue-light);border-color:var(--blue)">
+      <div class="abc-tag" style="background:var(--blue);color:white">B</div>
+      <div class="abc-title" style="color:var(--blue-dark)">Behavior</div>
+      <div class="abc-desc" style="color:var(--blue-mid)">The observable, measurable action emitted by the organism</div>
+      <div class="abc-ex" style="color:var(--blue)" id="abc-b">Student raises hand</div>
+    </div>
+    <div class="abc-arrow">→</div>
+    <div class="abc-box" style="background:var(--amber-light);border-color:var(--amber)">
+      <div class="abc-tag" style="background:var(--amber);color:white">C</div>
+      <div class="abc-title" style="color:var(--amber-dark)">Consequence</div>
+      <div class="abc-desc" style="color:var(--amber-mid)">What follows behavior — determines future probability</div>
+      <div class="abc-ex" style="color:var(--amber)" id="abc-c">Teacher calls on student</div>
+    </div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>Scenario</label>
+    <select onchange="updateABC(this.value)">
+      <option value="0">Classroom</option>
+      <option value="1">Child tantrums</option>
+      <option value="2">Workplace</option>
+      <option value="3">Animal training</option>
+    </select>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Behavior type</div><div class="metric-val">Operant</div></div>
+    <div class="metric"><div class="metric-label">Also called</div><div class="metric-val">3-Term Contingency</div></div>
+    <div class="metric"><div class="metric-label">Control source</div><div class="metric-val">Consequences</div></div>
+    <div class="metric"><div class="metric-label">Contrasted with</div><div class="metric-val">Respondent behavior</div></div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">Operant vs respondent →</button>
+    <button class="ask-btn">How ABC is used in FBA →</button>
+    <button class="ask-btn">What is stimulus control? →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapter 2: Basic Concepts and Principles</div>
+</div>
+
+<!-- ══ TAB 1: REINFORCEMENT ══ -->
+<div class="panel" id="p1">
+  <div class="panel-title">Reinforcement</div>
+  <div class="panel-sub">Any consequence that increases the future frequency of a behavior. Both types always increase behavior — "positive" and "negative" refer to adding or removing a stimulus, not good or bad.</div>
+
+  <div class="two-col">
+    <div class="rein-card pos">
+      <div class="rp-title" style="color:var(--teal-dark)">Positive reinforcement</div>
+      <div class="rp-rule" style="color:var(--teal-mid)">ADD a desirable stimulus → behavior ↑</div>
+      <div class="rp-pill" style="background:var(--teal);color:white">Behavior → Stimulus presented</div>
+      <div class="rp-ex" style="color:var(--teal-dark)" id="pos-rein-ex">Child completes homework → receives sticker</div>
+      <div class="outcome-badge" style="background:var(--teal-dark);color:white" >↑ Future probability increases</div>
+    </div>
+    <div class="rein-card neg">
+      <div class="rp-title" style="color:var(--amber-dark)">Negative reinforcement</div>
+      <div class="rp-rule" style="color:var(--amber-mid)">REMOVE an aversive stimulus → behavior ↑</div>
+      <div class="rp-pill" style="background:var(--amber);color:white">Behavior → Stimulus removed</div>
+      <div class="rp-ex" style="color:var(--amber-dark)" id="neg-rein-ex">Wear seatbelt → annoying beep stops</div>
+      <div class="outcome-badge" style="background:var(--amber-dark);color:white">↑ Future probability increases</div>
+    </div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>Example context</label>
+    <select onchange="updateRein(this.value)">
+      <option value="0">Home / parenting</option>
+      <option value="1">Classroom</option>
+      <option value="2">Workplace</option>
+      <option value="3">Animal training</option>
+    </select>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Effect on behavior</div><div class="metric-val" style="color:var(--teal)">Always increases ↑</div></div>
+    <div class="metric"><div class="metric-label">Positive = </div><div class="metric-val">Add stimulus</div></div>
+    <div class="metric"><div class="metric-label">Negative = </div><div class="metric-val">Remove stimulus</div></div>
+    <div class="metric"><div class="metric-label">Conditioned reinforcer</div><div class="metric-val">Learned via pairing</div></div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">Why is negative reinforcement misunderstood? →</button>
+    <button class="ask-btn">Conditioned vs unconditioned reinforcers →</button>
+    <button class="ask-btn">What is the Premack principle? →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapters 11 & 12: Positive and Negative Reinforcement</div>
+</div>
+
+<!-- ══ TAB 2: PUNISHMENT ══ -->
+<div class="panel" id="p2">
+  <div class="panel-title">Punishment</div>
+  <div class="panel-sub">Any consequence that decreases the future frequency of a behavior. Positive and negative refer to stimulus operations — not moral judgments. ABA uses punishment cautiously and only when ethically justified.</div>
+
+  <div class="two-col">
+    <div class="pun-card pos">
+      <div class="rp-title" style="color:var(--red-dark)">Positive punishment</div>
+      <div class="rp-rule" style="color:var(--red-mid)">ADD an aversive stimulus → behavior ↓</div>
+      <div class="rp-pill" style="background:var(--red);color:white">Behavior → Aversive stimulus added</div>
+      <div class="rp-ex" style="color:var(--red-dark)" id="pos-pun-ex">Run a red light → receive a fine</div>
+      <div class="outcome-badge" style="background:var(--red-dark);color:white">↓ Future probability decreases</div>
+    </div>
+    <div class="pun-card neg">
+      <div class="rp-title" style="color:var(--pink-dark)">Negative punishment</div>
+      <div class="rp-rule" style="color:var(--pink-mid)">REMOVE a desirable stimulus → behavior ↓</div>
+      <div class="rp-pill" style="background:var(--pink);color:white">Behavior → Desired stimulus removed</div>
+      <div class="rp-ex" style="color:var(--pink-dark)" id="neg-pun-ex">Child misbehaves → TV time taken away</div>
+      <div class="outcome-badge" style="background:var(--pink-dark);color:white">↓ Future probability decreases</div>
+    </div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>Example context</label>
+    <select onchange="updatePun(this.value)">
+      <option value="0">Everyday life</option>
+      <option value="1">School setting</option>
+      <option value="2">Workplace</option>
+    </select>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Effect on behavior</div><div class="metric-val" style="color:var(--red)">Always decreases ↓</div></div>
+    <div class="metric"><div class="metric-label">Positive = </div><div class="metric-val">Add aversive</div></div>
+    <div class="metric"><div class="metric-label">Negative = </div><div class="metric-val">Remove desired</div></div>
+    <div class="metric"><div class="metric-label">Response cost</div><div class="metric-val">Remove tokens/privileges</div></div>
+  </div>
+
+  <div class="card" style="background:var(--red-light);border-color:var(--red);margin-bottom:16px">
+    <div style="font-size:13px;font-weight:600;color:var(--red-dark);margin-bottom:6px">Limitations of punishment (Cooper et al., 2020)</div>
+    <div style="font-size:12px;color:var(--red-mid);line-height:1.7">
+      Does not teach alternative behaviors • May produce emotional side effects (aggression, fear) • Effects may be situational (only suppresses where punisher is present) • Requires ethical justification and least-restrictive alternative consideration
+    </div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">Side effects of punishment →</button>
+    <button class="ask-btn">What is response cost and time-out? →</button>
+    <button class="ask-btn">Ethical guidelines for punishment →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapters 14 & 15: Positive and Negative Punishment</div>
+</div>
+
+<!-- ══ TAB 3: SCHEDULES ══ -->
+<div class="panel" id="p3">
+  <div class="panel-title">Schedules of Reinforcement</div>
+  <div class="panel-sub">Rules specifying which occurrences of behavior will be reinforced. Schedules profoundly affect both the rate of responding and resistance to extinction.</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="chart-wrap">
+      <canvas id="schedChart"></canvas>
+    </div>
+    <div style="font-size:11px;color:var(--text-faint);text-align:center">Cumulative response curves — steeper slope = higher rate of responding</div>
+  </div>
+
+  <div class="sched-cards" id="sched-cards">
+    <div class="sched-card active-sched" style="background:var(--teal-light);border-color:var(--teal)" onclick="selectSched(0,this)">
+      <div class="sched-title" style="color:var(--teal-dark)">Fixed Ratio (FR)</div>
+      <div class="sched-desc" style="color:var(--teal-mid)">Reinforcement after a set number of responses. High rate with post-reinforcement pauses.</div>
+      <div class="sched-ex" style="color:var(--teal)">e.g. FR5 = rewarded every 5th response. Piecework pay.</div>
+    </div>
+    <div class="sched-card" style="background:var(--blue-light)" onclick="selectSched(1,this)">
+      <div class="sched-title" style="color:var(--blue-dark)">Variable Ratio (VR)</div>
+      <div class="sched-desc" style="color:var(--blue-mid)">Reinforcement after an unpredictable number. Highest, most consistent rate. Very extinction-resistant.</div>
+      <div class="sched-ex" style="color:var(--blue)">e.g. Slot machines, social media likes.</div>
+    </div>
+    <div class="sched-card" style="background:var(--amber-light)" onclick="selectSched(2,this)">
+      <div class="sched-title" style="color:var(--amber-dark)">Fixed Interval (FI)</div>
+      <div class="sched-desc" style="color:var(--amber-mid)">First response after a fixed time is reinforced. Produces characteristic scallop pattern.</div>
+      <div class="sched-ex" style="color:var(--amber)">e.g. Weekly paycheck, studying before exams.</div>
+    </div>
+    <div class="sched-card" style="background:var(--purple-light)" onclick="selectSched(3,this)">
+      <div class="sched-title" style="color:var(--purple-dark)">Variable Interval (VI)</div>
+      <div class="sched-desc" style="color:var(--purple-mid)">First response after a variable time. Moderate, steady responding. Resistant to extinction.</div>
+      <div class="sched-ex" style="color:var(--purple)">e.g. Checking email, fishing.</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Highest response rate</div><div class="metric-val" style="color:var(--blue)">Variable Ratio (VR)</div></div>
+    <div class="metric"><div class="metric-label">Most extinction-resistant</div><div class="metric-val" style="color:var(--blue)">Variable schedules</div></div>
+    <div class="metric"><div class="metric-label">Scallop pattern</div><div class="metric-val" style="color:var(--amber)">Fixed Interval (FI)</div></div>
+    <div class="metric"><div class="metric-label">Post-reinforcement pause</div><div class="metric-val" style="color:var(--teal)">Fixed Ratio (FR)</div></div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">Why do VR schedules produce highest rates? →</button>
+    <button class="ask-btn">Schedules used in autism therapy →</button>
+    <button class="ask-btn">What is a concurrent schedule? →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapter 13: Schedules of Reinforcement</div>
+</div>
+
+<!-- ══ TAB 4: SHAPING & EXTINCTION ══ -->
+<div class="panel" id="p4">
+  <div class="panel-title">Shaping & Extinction</div>
+  <div class="panel-sub">Shaping uses differential reinforcement of successive approximations to build new behavior. Extinction removes the maintaining consequence to decrease behavior — but watch for the extinction burst.</div>
+
+  <div class="shaping-grid">
+    <div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px">Shaping (successive approximations)</div>
+      <div class="steps-col" id="shaping-steps">
+        <div class="step-row" style="background:#F1EFE8;color:var(--gray-dark)"><span class="step-num">1</span>Reinforce first approximation</div>
+        <div class="step-row" style="background:#C0DD97;color:var(--green-dark)"><span class="step-num">2</span>Raise criterion</div>
+        <div class="step-row" style="background:#97C459;color:var(--green-dark)"><span class="step-num">3</span>Differential reinforcement</div>
+        <div class="step-row" style="background:#639922;color:white"><span class="step-num">4</span>Closer approximation</div>
+        <div class="step-row" style="background:#3B6D11;color:white"><span class="step-num" style="color:#C0DD97">✓</span>Target behavior achieved</div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:12px;line-height:1.6" id="shape-context">
+        <strong>Example — teaching a child to speak:</strong><br>
+        Vocalize → produce syllable → approximate word → produce word → sentence
+      </div>
+    </div>
+
+    <div class="card extinction-box">
+      <div class="ext-title">Extinction</div>
+      <div class="ext-desc">
+        Withholding the reinforcer that has been maintaining a behavior. Over time, the behavior decreases in frequency and eventually ceases.
+        <br><br>
+        <strong>Process:</strong> Identify maintaining reinforcer → consistently withhold it → behavior decreases
+        <br><br>
+        <strong>Resistance to extinction</strong> is higher after variable schedules of reinforcement.
+      </div>
+      <div class="ext-burst">
+        <strong>⚠ Extinction burst</strong><br>
+        An initial temporary <em>increase</em> in the rate, duration, or intensity of behavior when reinforcement is first withheld. Practitioners must be prepared to persist through the burst.
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Shaping uses</div><div class="metric-val">Differential reinforcement</div></div>
+    <div class="metric"><div class="metric-label">Extinction burst</div><div class="metric-val" style="color:var(--red)">Temporary ↑ first</div></div>
+    <div class="metric"><div class="metric-label">Extinction goal</div><div class="metric-val">Remove maintaining reinforcer</div></div>
+    <div class="metric"><div class="metric-label">Spontaneous recovery</div><div class="metric-val">May occur after extinction</div></div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">Differential reinforcement types (DRA, DRO, DRI) →</button>
+    <button class="ask-btn">Managing extinction bursts clinically →</button>
+    <button class="ask-btn">What is chaining vs shaping? →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapter 21: Shaping; Chapter 24: Extinction</div>
+</div>
+
+<!-- ══ TAB 5: VERBAL BEHAVIOR ══ -->
+<div class="panel" id="p5">
+  <div class="panel-title">Verbal Behavior Operants</div>
+  <div class="panel-sub">Based on Skinner's 1957 analysis, verbal behavior is defined functionally — by what controls it and what reinforces it, not by its topography. Click each operant to explore.</div>
+
+  <div class="vb-grid" id="vb-grid">
+    <div class="vb-card sel" style="border-color:var(--purple);background:var(--purple-light)" onclick="selectVB(0,this)">
+      <div class="vb-operant" style="color:var(--purple-mid)">Mand</div>
+      <div class="vb-title" style="color:var(--purple-dark)">Request / demand</div>
+      <div class="vb-control">Controlled by: <strong>Motivating Operation (MO)</strong> — state of deprivation or aversion</div>
+      <div class="vb-eg" style="color:var(--purple-mid)">Thirsty child says "water" → receives water. Driven by deprivation, not a prior verbal stimulus.</div>
+    </div>
+    <div class="vb-card" onclick="selectVB(1,this)">
+      <div class="vb-operant" style="color:var(--teal-mid)">Tact</div>
+      <div class="vb-title" style="color:var(--teal-dark)">Label / comment</div>
+      <div class="vb-control">Controlled by: <strong>Non-verbal environmental stimulus</strong></div>
+      <div class="vb-eg" style="color:var(--teal-mid)">Child sees dog → says "dog." Maintained by generalized social reinforcement (praise).</div>
+    </div>
+    <div class="vb-card" onclick="selectVB(2,this)">
+      <div class="vb-operant" style="color:var(--blue-mid)">Intraverbal</div>
+      <div class="vb-title" style="color:var(--blue-dark)">Conversational response</div>
+      <div class="vb-control">Controlled by: <strong>Prior verbal stimulus</strong> (response ≠ copy of antecedent)</div>
+      <div class="vb-eg" style="color:var(--blue-mid)">"What do you eat for breakfast?" → "Eggs." No point-to-point correspondence.</div>
+    </div>
+    <div class="vb-card" onclick="selectVB(3,this)">
+      <div class="vb-operant" style="color:var(--amber-mid)">Echoic</div>
+      <div class="vb-title" style="color:var(--amber-dark)">Vocal imitation</div>
+      <div class="vb-control">Controlled by: <strong>Verbal vocal stimulus</strong> (point-to-point vocal copy required)</div>
+      <div class="vb-eg" style="color:var(--amber-mid)">Therapist says "ball" → child repeats "ball." Foundation for language training in autism.</div>
+    </div>
+    <div class="vb-card" onclick="selectVB(4,this)">
+      <div class="vb-operant" style="color:var(--pink-mid)">Textual</div>
+      <div class="vb-title" style="color:var(--pink-dark)">Reading aloud</div>
+      <div class="vb-control">Controlled by: <strong>Written/printed text</strong> (vocal response; no comprehension required)</div>
+      <div class="vb-eg" style="color:var(--pink-mid)">Student reads printed word "cat" aloud. Decoding behavior without necessarily understanding meaning.</div>
+    </div>
+    <div class="vb-card" onclick="selectVB(5,this)">
+      <div class="vb-operant" style="color:var(--green-mid)">Transcription</div>
+      <div class="vb-title" style="color:var(--green-dark)">Writing / typing dictation</div>
+      <div class="vb-control">Controlled by: <strong>Vocal verbal stimulus</strong> (written response; point-to-point correspondence)</div>
+      <div class="vb-eg" style="color:var(--green-mid)">Teacher dictates "apple" → student writes "apple." Used in spelling and literacy training.</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Theoretical source</div><div class="metric-val">Skinner (1957)</div></div>
+    <div class="metric"><div class="metric-label">Taught first in ABA</div><div class="metric-val" style="color:var(--purple)">Mands</div></div>
+    <div class="metric"><div class="metric-label">Assessment tool</div><div class="metric-val">VB-MAPP</div></div>
+    <div class="metric"><div class="metric-label">Key application</div><div class="metric-val">Autism language programs</div></div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">Why are mands taught first? →</button>
+    <button class="ask-btn">Tact vs intraverbal difference →</button>
+    <button class="ask-btn">What is the VB-MAPP assessment? →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapter 18: Verbal Behavior (based on Skinner, 1957)</div>
+</div>
+
+<!-- ══ TAB 6: FBA ══ -->
+<div class="panel" id="p6">
+  <div class="panel-title">Functional Behavior Assessment (FBA)</div>
+  <div class="panel-sub">A systematic process to identify the environmental function maintaining a problem behavior. The function informs the design of effective, individualized interventions.</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px">The 4 functions of problem behavior (SEAT)</div>
+    <div class="fba-functions">
+      <span class="fn-pill" style="background:var(--blue-light);color:var(--blue-dark)">S — Social attention</span>
+      <span class="fn-pill" style="background:var(--red-light);color:var(--red-dark)">E — Escape / avoidance</span>
+      <span class="fn-pill" style="background:var(--amber-light);color:var(--amber-dark)">A — Access to tangibles</span>
+      <span class="fn-pill" style="background:var(--green-light);color:var(--green-dark)">T — Automatic / sensory</span>
+    </div>
+  </div>
+
+  <div style="font-size:13px;font-weight:600;margin-bottom:10px">FBA process — click each step</div>
+  <div class="fba-steps">
+    <div class="fba-step open" onclick="toggleFBA(this)">
+      <div class="fba-step-header">
+        <div class="fba-step-num" style="background:var(--teal-light);color:var(--teal-dark)">1</div>
+        <div class="fba-step-title">Indirect assessment</div>
+        <div class="fba-chevron">▼</div>
+      </div>
+      <div class="fba-step-body">
+        Interviews and rating scales completed by caregivers, teachers, or therapists who know the individual. Tools include the <em>Functional Assessment Interview (FAI)</em>, Motivation Assessment Scale (MAS), and Questions About Behavioral Function (QABF). Generates hypotheses but cannot confirm function alone — correlation only.
+      </div>
+    </div>
+    <div class="fba-step" onclick="toggleFBA(this)">
+      <div class="fba-step-header">
+        <div class="fba-step-num" style="background:var(--blue-light);color:var(--blue-dark)">2</div>
+        <div class="fba-step-title">Descriptive assessment</div>
+        <div class="fba-chevron">▼</div>
+      </div>
+      <div class="fba-step-body">
+        Direct observation without experimental manipulation. Methods: ABC narrative recording, scatterplot recording, and conditional probability analysis. Identifies correlations between antecedents/consequences and behavior. More informative than indirect methods, but still correlational — cannot establish causation.
+      </div>
+    </div>
+    <div class="fba-step" onclick="toggleFBA(this)">
+      <div class="fba-step-header">
+        <div class="fba-step-num" style="background:var(--amber-light);color:var(--amber-dark)">3</div>
+        <div class="fba-step-title">Functional analysis (experimental)</div>
+        <div class="fba-chevron">▼</div>
+      </div>
+      <div class="fba-step-body">
+        Systematically manipulates antecedents and consequences across controlled test conditions: attention, escape, tangible, and alone/automatic. The gold standard — establishes a true functional relation between environmental events and behavior. Developed by Iwata, Dorsey, Slifer, Bauman & Richman (1982/1994). Requires trained personnel and careful safety planning.
+      </div>
+    </div>
+    <div class="fba-step" onclick="toggleFBA(this)">
+      <div class="fba-step-header">
+        <div class="fba-step-num" style="background:var(--green-light);color:var(--green-dark)">4</div>
+        <div class="fba-step-title">Function-based intervention design</div>
+        <div class="fba-chevron">▼</div>
+      </div>
+      <div class="fba-step-body">
+        Use identified function to design treatment that matches the maintaining variable. Interventions that are function-matched are consistently more effective than non-function-based approaches. May include extinction of the maintaining reinforcer, differential reinforcement of alternative behavior (DRA), and functional communication training (FCT).
+      </div>
+    </div>
+  </div>
+
+  <div class="fn-matcher">
+    <label>Practice — match function to intervention strategy</label>
+    <select onchange="showFnResult(this.value)">
+      <option value="">— Select a behavior function —</option>
+      <option value="attention">Maintained by: Social attention</option>
+      <option value="escape">Maintained by: Escape / avoidance</option>
+      <option value="tangible">Maintained by: Access to tangibles</option>
+      <option value="automatic">Maintained by: Automatic / sensory</option>
+    </select>
+    <div class="fn-result" id="fn-result"></div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Gold standard</div><div class="metric-val" style="color:var(--teal)">Functional analysis</div></div>
+    <div class="metric"><div class="metric-label">Most common function</div><div class="metric-val">Escape from demands</div></div>
+    <div class="metric"><div class="metric-label">Key intervention</div><div class="metric-val">FCT (functional communication)</div></div>
+    <div class="metric"><div class="metric-label">Design method</div><div class="metric-val">Multielement / alternating</div></div>
+  </div>
+
+  <div class="ask-row">
+    <button class="ask-btn">How to conduct a functional analysis safely →</button>
+    <button class="ask-btn">What is functional communication training? →</button>
+    <button class="ask-btn">Brief FA vs full FA — differences →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapter 27: Functional Behavior Assessment (Peterson & Neef)</div>
+</div>
+
+<!-- ══ TAB 7: TOKEN ECONOMY ══ -->
+<div class="panel" id="p7">
+  <div class="panel-title">Token Economy</div>
+  <div class="panel-sub">A conditioned reinforcement system in which tokens are earned for target behaviors and exchanged for backup reinforcers. Tokens bridge the delay between behavior and reinforcement delivery.</div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="token-board-label">
+      <span>Token board</span>
+      <span class="token-count-badge" id="token-count">0 / 10 tokens earned</span>
+    </div>
+    <div class="token-grid" id="token-grid"></div>
+  </div>
+
+  <div class="earn-section">
+    <div class="earn-label">Earn tokens — click a target behavior to reinforce:</div>
+    <div class="earn-btns">
+      <button class="earn-btn" onclick="earnToken('Complete homework')">Complete homework  +1</button>
+      <button class="earn-btn" onclick="earnToken('Help a classmate')">Help a classmate  +1</button>
+      <button class="earn-btn" onclick="earnToken('Follow instructions')">Follow instructions  +1</button>
+      <button class="earn-btn" onclick="earnToken('On-task for 5 min')">On-task 5 min  +1</button>
+    </div>
+  </div>
+
+  <div style="font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:10px">Backup reinforcer store — click to spend tokens:</div>
+  <div class="store-grid">
+    <div class="store-item" onclick="spendTokens(3,'Choose activity')">
+      <div class="store-icon">🎮</div>
+      <div class="store-name">Choose activity</div>
+      <div class="store-cost">3 tokens</div>
+    </div>
+    <div class="store-item" onclick="spendTokens(5,'Free time')">
+      <div class="store-icon">🕐</div>
+      <div class="store-name">Free time</div>
+      <div class="store-cost">5 tokens</div>
+    </div>
+    <div class="store-item" onclick="spendTokens(8,'Homework pass')">
+      <div class="store-icon">📄</div>
+      <div class="store-name">Homework pass</div>
+      <div class="store-cost">8 tokens</div>
+    </div>
+    <div class="store-item" onclick="spendTokens(10,'Lunch with teacher')">
+      <div class="store-icon">⭐</div>
+      <div class="store-name">Lunch w/ teacher</div>
+      <div class="store-cost">10 tokens</div>
+    </div>
+  </div>
+
+  <div class="token-msg" id="token-msg">Earn tokens by clicking target behaviors above, then spend them in the store.</div>
+
+  <div class="metrics" style="margin-top:16px">
+    <div class="metric"><div class="metric-label">Token type</div><div class="metric-val">Generalized conditioned reinforcer</div></div>
+    <div class="metric"><div class="metric-label">Key function</div><div class="metric-val">Bridges delay to backup reinforcer</div></div>
+    <div class="metric"><div class="metric-label">Response cost</div><div class="metric-val">Remove tokens as punishment</div></div>
+    <div class="metric"><div class="metric-label">Fading goal</div><div class="metric-val">Transfer to natural reinforcers</div></div>
+  </div>
+
+  <div class="card" style="background:var(--amber-light);border-color:var(--amber);margin-top:12px">
+    <div style="font-size:13px;font-weight:600;color:var(--amber-dark);margin-bottom:6px">Key design components (Cooper et al., 2020)</div>
+    <div style="font-size:12px;color:var(--amber-mid);line-height:1.7">
+      <strong>1. Token:</strong> Any conditioned reinforcer that can be accumulated and exchanged (stickers, points, chips, tally marks) &nbsp;•&nbsp;
+      <strong>2. Target behaviors:</strong> Clearly defined, observable, measurable &nbsp;•&nbsp;
+      <strong>3. Backup reinforcers:</strong> Meaningful to the individual — identified through preference assessment &nbsp;•&nbsp;
+      <strong>4. Exchange schedule:</strong> When and how tokens are exchanged &nbsp;•&nbsp;
+      <strong>5. Response cost:</strong> Optional — removal of tokens for problem behavior
+    </div>
+  </div>
+
+  <div class="ask-row" style="margin-top:16px">
+    <button class="ask-btn">Designing an effective classroom token economy →</button>
+    <button class="ask-btn">What is response cost? →</button>
+    <button class="ask-btn">How to fade a token economy →</button>
+  </div>
+  <div class="source-note">Source: Cooper, Heron & Heward (2020) — Chapter 28: Token Economy</div>
+</div>
+
+</div><!-- /content -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+// ── Tab switching ──
+function switchTab(i, btn) {
+  document.querySelectorAll('.tab-btn').forEach((b,j) => b.classList.toggle('active', j===i));
+  document.querySelectorAll('.panel').forEach((p,j) => p.classList.toggle('active', j===i));
+  if (i === 3) setTimeout(initChart, 50);
+}
+
+// ── ABC Model ──
+const abcData = [
+  {a:'Teacher asks a question', b:'Student raises hand', c:'Teacher calls on student'},
+  {a:'Parent says "stop crying"', b:'Child has tantrum', c:'Parent gives candy to stop'},
+  {a:'Supervisor praises effort', b:'Employee works harder', c:'Employee receives bonus'},
+  {a:'Trainer shows target hand', b:'Dog sits on command', c:'Dog receives treat'}
+];
+function updateABC(v) {
+  const d = abcData[v];
+  document.getElementById('abc-a').textContent = d.a;
+  document.getElementById('abc-b').textContent = d.b;
+  document.getElementById('abc-c').textContent = d.c;
+}
+
+// ── Reinforcement ──
+const reinData = [
+  {pos:'Child completes homework → receives sticker', neg:'Wear seatbelt → annoying beep stops'},
+  {pos:'Student answers correctly → verbal praise', neg:'Student finishes homework → avoids detention'},
+  {pos:'Meet sales target → receive bonus', neg:'Submit report on time → boss stops checking in'},
+  {pos:'Pigeon pecks key → food pellet dispensed', neg:'Rat presses lever → electric shock terminates'}
+];
+function updateRein(v) {
+  const d = reinData[v];
+  document.getElementById('pos-rein-ex').textContent = d.pos;
+  document.getElementById('neg-rein-ex').textContent = d.neg;
+}
+
+// ── Punishment ──
+const punData = [
+  {pos:'Run a red light → receive a fine', neg:'Child misbehaves → TV time taken away'},
+  {pos:'Student talks out of turn → teacher reprimand', neg:'Student misbehaves → recess time removed'},
+  {pos:'Late to work → written warning issued', neg:'Poor performance → bonus withheld'}
+];
+function updatePun(v) {
+  const d = punData[v];
+  document.getElementById('pos-pun-ex').textContent = d.pos;
+  document.getElementById('neg-pun-ex').textContent = d.neg;
+}
+
+// ── Schedules Chart ──
+let chartInstance = null;
+function initChart() {
+  if (chartInstance) return;
+  const ctx = document.getElementById('schedChart').getContext('2d');
+  const labels = Array.from({length: 40}, (_,i) => i);
+  function frPoints() {
+    const p = []; let y = 0;
+    for (let i=0;i<40;i++) { if (i>0&&i%5===0) y+=0; y+=i%5===0?0.5:2.8; p.push(Math.min(y,100)); }
+    return p;
+  }
+  function vrPoints() { const p=[]; let y=0; for(let i=0;i<40;i++){y+=3.2;p.push(Math.min(y,130));}return p; }
+  function fiPoints() {
+    const p=[]; let y=0;
+    for(let i=0;i<40;i++){const phase=i%10; const rate=phase<3?0.3:phase<6?1.2:2.5; y+=rate; p.push(Math.min(y,100));}
+    return p;
+  }
+  function viPoints() { const p=[]; let y=0; for(let i=0;i<40;i++){y+=2.1;p.push(Math.min(y,90));}return p; }
+
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {label:'Variable Ratio (VR)', data:vrPoints(), borderColor:'#378ADD', backgroundColor:'transparent', borderWidth:2.5, pointRadius:0, tension:0.4},
+        {label:'Fixed Ratio (FR)',    data:frPoints(), borderColor:'#1D9E75', backgroundColor:'transparent', borderWidth:2.5, pointRadius:0, tension:0.1},
+        {label:'Variable Interval (VI)', data:viPoints(), borderColor:'#7F77DD', backgroundColor:'transparent', borderWidth:2.5, pointRadius:0, tension:0.4},
+        {label:'Fixed Interval (FI)', data:fiPoints(), borderColor:'#BA7517', backgroundColor:'transparent', borderWidth:2.5, pointRadius:0, tension:0.4}
+      ]
+    },
+    options: {
+      animation: { duration: 800 },
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position:'top', labels:{ font:{family:'DM Sans',size:12}, boxWidth:16, padding:16 } }
+      },
+      scales: {
+        x: { title:{ display:true, text:'Time →', font:{family:'DM Sans',size:11}, color:'#9b9a94' }, ticks:{display:false}, grid:{color:'rgba(0,0,0,0.04)'} },
+        y: { title:{ display:true, text:'Cumulative responses →', font:{family:'DM Sans',size:11}, color:'#9b9a94' }, ticks:{display:false}, grid:{color:'rgba(0,0,0,0.04)'} }
+      }
+    }
+  });
+}
+
+// ── Schedule cards ──
+const schedColors = [
+  {bg:'var(--teal-light)',bc:'var(--teal)'},
+  {bg:'var(--blue-light)',bc:'var(--blue)'},
+  {bg:'var(--amber-light)',bc:'var(--amber)'},
+  {bg:'var(--purple-light)',bc:'var(--purple)'}
+];
+function selectSched(i, el) {
+  document.querySelectorAll('.sched-card').forEach((c,j) => {
+    c.classList.toggle('active-sched', j===i);
+    c.style.background = j===i ? schedColors[j].bg : '';
+    c.style.borderColor = j===i ? `var(${schedColors[j].bc.replace('var(','').replace(')','')})` : '';
+  });
+}
+
+// ── Verbal Behavior ──
+const vbColors = ['var(--purple)','var(--teal)','var(--blue)','var(--amber)','var(--pink)','var(--green)'];
+const vbBg = ['var(--purple-light)','var(--teal-light)','var(--blue-light)','var(--amber-light)','var(--pink-light)','var(--green-light)'];
+function selectVB(i, el) {
+  document.querySelectorAll('.vb-card').forEach((c,j) => {
+    c.classList.toggle('sel', j===i);
+    c.style.borderColor = j===i ? `var(${vbColors[j].replace('var(','').replace(')','')})` : '';
+    c.style.background = j===i ? `var(${vbBg[j].replace('var(','').replace(')','')})` : '';
+  });
+}
+
+// ── FBA ──
+function toggleFBA(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.fba-step').forEach(s => s.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+const fnResults = {
+  attention: '<strong>Attention-maintained</strong> — Intervention: Extinction (withhold attention contingent on problem behavior) + DRA (differentially reinforce an alternative, functionally equivalent communication response such as hand-raising). Schedule rich attention for appropriate behavior. Use FCT to teach "Can I have your attention please?"',
+  escape: '<strong>Escape-maintained</strong> — Intervention: Modify task demands (reduce difficulty, offer choices). Use high-probability instruction sequences to build momentum. Teach escape-related mands ("I need a break"). Apply negative reinforcement functionally — reinforce task completion with earned breaks.',
+  tangible: '<strong>Tangible-maintained</strong> — Intervention: Non-contingent access to preferred items (NCR) on a fixed schedule to abolish the establishing operation. Teach appropriate requesting through mand training. Use DRA — reinforce an alternative communication response that accesses the same tangible reinforcer.',
+  automatic: '<strong>Automatic/sensory-maintained</strong> — Intervention: Identify competing stimuli that match the sensory function. Sensory extinction where feasible. Environmental enrichment to provide alternative sources of automatic reinforcement. Response interruption and redirection (RIRD). Functional alternative behaviors that produce similar sensory input.'
+};
+function showFnResult(v) {
+  const r = document.getElementById('fn-result');
+  if (!v) { r.classList.remove('show'); return; }
+  r.innerHTML = fnResults[v];
+  r.classList.add('show');
+}
+
+// ── Token Economy ──
+let tokens = 0;
+const MAX_TOKENS = 10;
+function renderTokenGrid() {
+  const grid = document.getElementById('token-grid');
+  grid.innerHTML = '';
+  for (let i=0;i<MAX_TOKENS;i++) {
+    const cell = document.createElement('div');
+    cell.className = 'token-cell' + (i<tokens ? ' earned' : '');
+    cell.textContent = i<tokens ? '⭐' : '○';
+    grid.appendChild(cell);
+  }
+  document.getElementById('token-count').textContent = tokens + ' / ' + MAX_TOKENS + ' tokens earned';
+}
+function setMsg(text, type='') {
+  const m = document.getElementById('token-msg');
+  m.textContent = text;
+  m.className = 'token-msg' + (type ? ' '+type : '');
+}
+function earnToken(behavior) {
+  if (tokens < MAX_TOKENS) {
+    tokens++;
+    renderTokenGrid();
+    setMsg('✓ +1 token earned for: ' + behavior, 'success');
+  } else {
+    setMsg('Token board full! Spend tokens in the store to make room.', 'error');
+  }
+}
+function spendTokens(cost, reward) {
+  if (tokens < cost) {
+    setMsg('Not enough tokens — need ' + cost + ', currently have ' + tokens + '.', 'error');
+    return;
+  }
+  tokens -= cost;
+  renderTokenGrid();
+  setMsg('✓ Redeemed ' + cost + ' tokens for: ' + reward, 'success');
+}
+renderTokenGrid();
+</script>
+</body>
+</html>
